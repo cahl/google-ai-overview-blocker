@@ -20,6 +20,6 @@ jobs:
           const manifest = require('./manifest.json');
           const bg = fs.readFileSync('./background.js', 'utf8');
           if (manifest.permissions.includes('<all_urls>')) throw new Error('Broad all-sites permission is forbidden');
-          const hosts = manifest.permissions.filter(p => p.startsWith('*://*.')).map(p => p.slice(5, -2));
+          const hosts = manifest.permissions.filter(p => p.startsWith('*://*.')).map(p => p.slice(6, -2));
           for (const host of hosts) if (!bg.includes('"'+host+'"')) throw new Error('Missing code allowlist entry: '+host);
           NODE
