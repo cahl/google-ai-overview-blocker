@@ -13,6 +13,8 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - name: Lint Firefox extension (desktop and Android)
+        run: npx --yes web-ext lint --source-dir . --warnings-as-errors
       - name: Validate manifest permissions
         run: |
           node - <<'NODE'
