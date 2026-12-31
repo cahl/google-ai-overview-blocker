@@ -210,7 +210,7 @@ function addExclusion(details) {
     if (!/^\/search\/?$/.test(url.pathname)) return {};
     const query = url.searchParams.get("q");
     if (!query || !query.trim()) return {};
-    if (/(?:^|\\s)-ai(?:\\s|$)/i.test(query)) return {};
+    if (/(?:^|\s)-ai(?:\s|$)/i.test(query)) return {};
     url.searchParams.set("q", `${query} -ai`);
     return { redirectUrl: url.toString() };
   } catch {
